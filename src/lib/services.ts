@@ -73,6 +73,21 @@ export const SERVICES: Service[] = [
     href: '/phan-mem-zalo',
     cta: 'Xem chi tiết',
   },
+  {
+    id: 'maps',
+    name: 'Maps Lead Finder – Extension quét khách, SĐT & Website Google Maps',
+    short: 'Extension quét Google Maps',
+    price: 'Liên hệ',
+    pain: 'Tìm khách thủ công trên Google Maps chỉ lấy được ~120 nơi, dễ lẫn tỉnh giáp ranh và không tách được cửa hàng đã có hay chưa có Website.',
+    points: [
+      'Quét hàng nghìn cửa hàng & SĐT miễn phí 100% chi phí vận hành, không cần Google API Key',
+      'Lọc cứng đa giác ranh giới 63 tỉnh/thành, đúng 100% địa bàn đã chọn',
+      'Tự bóc sạch link, phân loại & liệt kê danh sách Website tên miền riêng / Fanpage MXH / Chưa có Web',
+      'Xuất file Excel & CSV chuẩn tiếng Việt, giữ số 0 đầu SĐT và gắn link bấm mở trực tiếp',
+    ],
+    href: '/quet-google-maps',
+    cta: 'Liên hệ Zalo 0565567789',
+  },
 ];
 
 export const PROCESS = [

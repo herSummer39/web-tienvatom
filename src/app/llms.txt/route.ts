@@ -20,7 +20,7 @@ export async function GET() {
     '',
     '## Dịch vụ',
     ...SERVICES.map(
-      (s) => `- [${s.name}](${siteUrl}${s.id === 'zalo' ? '/phan-mem-zalo' : `/dich-vu#${s.id}`}): ${s.pain} Giá: ${s.price}.`
+      (s) => `- [${s.name}](${siteUrl}${s.id === 'zalo' ? '/phan-mem-zalo' : s.id === 'maps' ? '/quet-google-maps' : `/dich-vu#${s.id}`}): ${s.pain} Giá: ${s.price}.`
     ),
     '',
     '## Bảng giá',

@@ -22,10 +22,11 @@ import fs from 'fs';
 import path from 'path';
 import { helpers } from './pages.js';
 import { markdown, esc } from './blog.js';
-const { lead, btn, arrow, industriesHtml } = helpers;
+const { lead, btn, arrow, industriesHtml, ZALO, PHONE } = helpers;
 
 const DIR = path.join(process.cwd(), 'content', 'du-an');
 const TYPES = {
+  'san-pham': { label: 'Giá: Liên hệ', badge: 'blue', filter: 'Extension & Phần mềm' },
   'thuc-te': { label: 'Đã triển khai', badge: 'green', filter: 'Dự án thực tế' },
   mau: { label: 'Mẫu có sẵn', badge: 'yellow', filter: 'Mẫu giao diện' },
 };
@@ -55,6 +56,33 @@ const ART = {
     </g>
     <text x="500" y="392" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="26" fill="#252122" transform="rotate(12 500 300)">CHECK-IN</text>
   </svg>`,
+  maps: `<svg viewBox="0 0 640 400" role="img" aria-label="Maps Lead Finder – Quét SĐT và Website từ Google Maps" xmlns="http://www.w3.org/2000/svg">
+    <rect width="640" height="400" fill="#5CB8FF"/>
+    <g stroke="#252122" stroke-opacity="0.16" stroke-width="2" fill="none">
+      <path d="M0 80h640M0 160h640M0 240h640M0 320h640M128 0v400M256 0v400M384 0v400M512 0v400"/>
+    </g>
+    <polygon points="88,78 214,42 332,96 306,248 164,312 68,218" fill="#25D572" fill-opacity="0.38" stroke="#252122" stroke-width="4" stroke-dasharray="10 7"/>
+    <g transform="rotate(-3 370 198)">
+      <rect x="176" y="72" width="404" height="248" rx="18" fill="#F4F0EC" stroke="#252122" stroke-width="5"/>
+      <rect x="176" y="72" width="404" height="52" rx="18" fill="#252122"/>
+      <circle cx="204" cy="98" r="7" fill="#FC5702"/><circle cx="226" cy="98" r="7" fill="#F1E044"/><circle cx="248" cy="98" r="7" fill="#25D572"/>
+      <text x="274" y="105" font-family="Montserrat, sans-serif" font-size="16" font-weight="800" fill="#F4F0EC">MAPS LEAD FINDER PRO</text>
+      <rect x="198" y="142" width="170" height="34" rx="10" fill="#25D572" stroke="#252122" stroke-width="3"/>
+      <text x="283" y="164" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#252122">0908 xxx xxx ✓</text>
+      <rect x="380" y="142" width="180" height="34" rx="10" fill="#F1E044" stroke="#252122" stroke-width="3"/>
+      <text x="470" y="164" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#252122">tenshop.vn ↗</text>
+      <rect x="198" y="190" width="170" height="34" rx="10" fill="#25D572" stroke="#252122" stroke-width="3"/>
+      <text x="283" y="212" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#252122">0983 xxx xxx ✓</text>
+      <rect x="380" y="190" width="180" height="34" rx="10" fill="#FF8AD4" stroke="#252122" stroke-width="3"/>
+      <text x="470" y="212" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#252122">CHƯA CÓ WEB</text>
+      <rect x="198" y="244" width="362" height="50" rx="14" fill="#FC5702" stroke="#252122" stroke-width="3.5"/>
+      <text x="379" y="276" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="24" fill="#F4F0EC">LIỆT KÊ WEB · XUẤT EXCEL</text>
+    </g>
+    <g transform="translate(132 182) rotate(-8)">
+      <path d="M0-68c-32 0-58 25-58 57 0 43 58 97 58 97s58-54 58-97c0-32-26-57-58-57z" fill="#FC5702" stroke="#252122" stroke-width="5"/>
+      <circle cx="0" cy="-12" r="21" fill="#F4F0EC" stroke="#252122" stroke-width="4"/>
+    </g>
+  </svg>`,
 };
 
 function readProjects() {
@@ -68,7 +96,7 @@ function readProjects() {
       const m = {};
       fm[1].split(/\r?\n/).forEach((l) => { const x = l.match(/^(\w+):\s*(.*)$/); if (x) m[x[1]] = x[2].trim().replace(/^["']|["']$/g, ''); });
       if (!m.title) throw new Error(`${f}: thiếu title`);
-      if (!TYPES[m.type]) throw new Error(`${f}: type phải là "thuc-te" hoặc "mau"`);
+      if (!TYPES[m.type]) throw new Error(`${f}: type phải là "san-pham", "thuc-te" hoặc "mau"`);
       return {
         slug: f.replace(/\.md$/, ''),
         title: m.title,
@@ -107,7 +135,7 @@ function projectCard(p) {
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
       <div class="tcp-tags">${p.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-      <span class="tcp-more">${p.type === 'mau' ? 'Xem mẫu' : 'Xem dự án'} ${arrow}</span>
+      <span class="tcp-more">${p.type === 'mau' ? 'Xem mẫu' : p.type === 'san-pham' ? 'Xem Extension' : 'Xem dự án'} ${arrow}</span>
     </div>
   </a>`;
 }
@@ -115,7 +143,7 @@ function projectCard(p) {
 // trang chủ: thẻ dự án nổi bật (ảnh lớn trong khung nghiêng trên nền màu của dự án)
 function showcaseMain(p) {
   return `
-  <a class="tcp-show-main" href="/du-an/${p.slug}">
+  <a class="tcp-show-main" href="${p.type === 'san-pham' && p.url ? esc(p.url) : '/du-an/' + p.slug}">
     <div class="tcp-show-stage tcp-bg-${p.color}">${coverHtml(p, 'tcp-show-cover')}</div>
     <div class="tcp-show-info">
       <div class="tcp-show-meta">${badge(p)}<span>${esc(p.industry)}</span></div>
@@ -123,7 +151,7 @@ function showcaseMain(p) {
       <p>${esc(p.summary)}</p>
       <div class="tcp-show-foot">
         <div class="tcp-tags">${p.tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-        <span class="tcp-more">${p.type === 'mau' ? 'Xem mẫu' : 'Xem dự án'} ${arrow}</span>
+        <span class="tcp-more">${p.type === 'mau' ? 'Xem mẫu' : p.type === 'san-pham' ? 'Giá: Liên hệ · Xem ngay' : 'Xem dự án'} ${arrow}</span>
       </div>
     </div>
   </a>`;
@@ -176,7 +204,10 @@ function projectPages() {
     const { html } = markdown(p.body);
     const others = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
     const isMau = p.type === 'mau';
-    const actions = isMau
+    const isSanPham = p.type === 'san-pham';
+    const actions = isSanPham
+      ? btn(`Giá: Liên hệ · Zalo ${PHONE}`, ZALO) + (p.url ? btn('Xem trang tính năng', p.url, 'ghost') : '')
+      : isMau
       ? (p.demo ? btn('Xem demo', p.demo) : '') + `<a class="tcp-btn" href="/lien-he#dang-ky" data-tc-lead="website" data-tc-note="${esc('Mình muốn làm website theo mẫu: ' + p.title)}" data-variant="ghost"><span>Làm theo mẫu này</span>${arrow}</a>`
       : (p.url ? btn('Xem website', p.url) : '') + `<a class="tcp-btn" href="/lien-he#dang-ky" data-tc-lead="tuvan" data-tc-note="${esc('Mình muốn làm dự án tương tự: ' + p.title)}" data-variant="ghost"><span>Làm dự án tương tự</span>${arrow}</a>`;
     return {
@@ -202,9 +233,9 @@ function projectPages() {
       <div><dt>Tính năng</dt><dd class="tcp-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</dd></div>
     </dl>
     <article class="tcp-article">${html}</article>
-    <aside class="tcp-article-cta tcp-bg-${isMau ? 'yellow' : 'green'}">
-      <div><h2>${isMau ? 'Thích mẫu này?' : 'Cần làm tương tự?'}</h2><p>${isMau ? 'Chúng mình làm theo phong cách này với nội dung của bạn.' : 'Kể chúng mình nghe về dự án của bạn, tư vấn miễn phí.'}</p></div>
-      <div class="tcp-actions">${lead('Đăng ký tư vấn', isMau ? 'website' : 'tuvan', 'dark')}</div>
+    <aside class="tcp-article-cta tcp-bg-${isMau ? 'yellow' : isSanPham ? 'blue' : 'green'}">
+      <div><h2>${isMau ? 'Thích mẫu này?' : isSanPham ? 'Giá: Liên hệ qua Zalo' : 'Cần làm tương tự?'}</h2><p>${isMau ? 'Chúng mình làm theo phong cách này với nội dung của bạn.' : isSanPham ? `Nhắn trực tiếp Zalo ${PHONE} để xem video demo thực tế, nhận báo giá và cài đặt ngay trên trình duyệt.` : 'Kể chúng mình nghe về dự án của bạn, tư vấn miễn phí.'}</p></div>
+      <div class="tcp-actions">${isSanPham ? btn(`Nhắn Zalo ${PHONE}`, ZALO, 'dark') : lead('Đăng ký tư vấn', isMau ? 'website' : 'tuvan', 'dark')}</div>
     </aside>
     ${others.length ? `<div class="tcp-related"><div class="tcp-sec-head"><h2 class="tcp-h2">Xem thêm</h2>${btn('Tất cả dự án', '/du-an', 'ghost')}</div><div class="tcp-posts">${others.map(projectCard).join('')}</div></div>` : ''}
   </section>`,

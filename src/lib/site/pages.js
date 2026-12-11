@@ -59,6 +59,7 @@ const SERVICE_CHOICES = [
   ['design', 'Landing page'],
   ['software', 'Phần mềm theo nhu cầu'],
   ['zalo', 'Phần mềm Zalo Marketing'],
+  ['maps', 'Extension quét Google Maps'],
   ['tuvan', 'Chưa rõ, cần tư vấn'],
 ];
 const LEAD_FORM = `
@@ -119,6 +120,20 @@ const SERVICES = [
     points: ['Quản lý nhiều tài khoản Zalo trên một màn hình duy nhất', 'Trả lời tin nhắn tự động', 'Tự động đăng bài theo giờ hẹn', 'Hỗ trợ tìm khách, quét cả nhóm ẩn thành viên'],
     more: ['Xem phần mềm', '/phan-mem-zalo'],
   },
+  {
+    color: 'pink', id: 'maps',
+    name: 'Maps Lead Finder – Extension quét khách & Website Google Maps',
+    price: 'Giá: Liên hệ',
+    pain: 'Tìm khách thủ công trên Google Maps bị giới hạn ~120 kết quả, hay lẫn tỉnh giáp ranh và không lọc riêng được cửa hàng có hay chưa có Website.',
+    points: [
+      'Quét hàng nghìn cửa hàng & SĐT miễn phí 100% chi phí vận hành (không cần Google API Key)',
+      'Lọc cứng đa giác ranh giới hành chính 63 tỉnh/thành, không lẫn tỉnh lân cận',
+      'Tự bóc link sạch, phân loại & liệt kê danh sách Website riêng / Fanpage MXH / Chưa có Web',
+      'Xuất Excel & CSV giữ nguyên số 0 đầu SĐT, bấm mở trực tiếp Website và vị trí Maps',
+    ],
+    primaryBtn: [`Liên hệ Zalo ${PHONE}`, ZALO, 'dark'],
+    more: ['Xem chi tiết', '/quet-google-maps'],
+  },
 ];
 const FEATURES = [
   ['phone', 'yellow', 'Đẹp trên điện thoại', 'Phần lớn khách vào web bằng điện thoại, nên giao diện được làm cho màn hình nhỏ trước.'],
@@ -155,7 +170,7 @@ const dichVuContent = `
         <h2 class="tcp-card-title">${s.name}</h2>
         <p class="tcp-pain">${s.pain}</p>
         ${list(s.points)}
-        <div class="tcp-card-cta tcp-actions" style="justify-content:flex-start">${lead('Đăng ký tư vấn', s.id, 'dark')}${s.more ? btn(s.more[0], s.more[1], 'ghost') : ''}</div>
+        <div class="tcp-card-cta tcp-actions" style="justify-content:flex-start">${s.primaryBtn ? btn(s.primaryBtn[0], s.primaryBtn[1], s.primaryBtn[2]) : lead('Đăng ký tư vấn', s.id, 'dark')}${s.more ? btn(s.more[0], s.more[1], 'ghost') : ''}</div>
       </article>`).join('')}
     </div>
   </section>
@@ -300,6 +315,76 @@ const zaloContent = `
       ])}
     </div>
     <p class="tcp-note">Lưu ý: người dùng tự chịu trách nhiệm sử dụng phần mềm đúng chính sách của Zalo và quy định pháp luật về tin nhắn quảng cáo, dữ liệu cá nhân.</p>
+  </section>`;
+
+// ================= EXTENSION QUÉT GOOGLE MAPS (MAPS LEAD FINDER) =================
+const MAPS_GROUPS = [
+  ['Đúng khách, đúng tỉnh 100%', 'blue', [
+    ['Lọc cứng đa giác 63 tỉnh/thành', 'Tự tải ranh giới hành chính chính xác của tỉnh đã chọn, cắt bỏ toàn bộ ô lưới ngoài tỉnh (hết cảnh quét Hà Nội bị lẫn Phú Thọ, Vĩnh Phúc, Ninh Bình).'],
+    ['Vượt giới hạn 120 kết quả', 'Tự động chia nhỏ ô bản đồ tới từng khu vực đông đúc kết hợp dữ liệu OpenStreetMap giúp lấy trọn vẹn hàng nghìn cửa hàng.'],
+    ['Đúng ngành hàng bạn chọn', 'Có sẵn bộ từ khóa mẫu cho nhiều ngành B2B hoặc tự nhập từ khóa riêng, tự loại bỏ kết quả lạc đề.'],
+  ]],
+  ['Liệt kê Website & Số điện thoại', 'yellow', [
+    ['Tự bóc sạch & phân loại Website', 'Gỡ link chuyển hướng của Google Maps, tách rõ cửa hàng đã có Website tên miền riêng (.vn, .com), cửa hàng chỉ có Fanpage/MXH và cửa hàng chưa có Web.'],
+    ['Bảng Danh sách Website riêng', 'Một chạm liệt kê toàn bộ URL hoặc Domain đã quét, hỗ trợ khử trùng tên miền, sao chép nhanh hoặc tải file .TXT, .XLS.'],
+    ['Lọc khách tiềm năng 1 chạm', 'Chia sẵn các tab Tất cả, Có SĐT, Chưa có SĐT, Có Website, Web riêng và Chưa có Web ngay trên màn hình.'],
+  ]],
+  ['Vận hành 0 đồng & Xuất Excel sạch', 'green', [
+    ['Không tốn phí Google API Key', 'Cài trực tiếp lên Chrome / Edge, quét miễn phí 100% chi phí vận hành hằng tháng.'],
+    ['Tạm dừng CAPTCHA an toàn', 'Nếu Google yêu cầu xác minh, công cụ tự giữ nguyên 100% tiến độ để bạn bấm tiếp tục ngay từ ô đang dở.'],
+    ['Xuất Excel & CSV chuẩn tiếng Việt', 'Giữ nguyên số 0 ở đầu số điện thoại, gắn sẵn link bấm mở trực tiếp Website và vị trí Google Maps ngay trong Excel.'],
+  ]],
+];
+const mapsFinderContent = `
+  <section class="tcp-wrap">
+    ${header({
+      sticker: 'Extension của Tiệm Code',
+      color: 'blue',
+      title: 'Maps Lead Finder<br>Quét khách Google Maps',
+      text: 'Tìm hàng nghìn cửa hàng, số điện thoại và liệt kê đầy đủ Website theo đúng ngành, đúng tỉnh/thành trên Google Maps — không cần mua API Key, xuất Excel sạch dùng ngay.',
+      actions: btn(`Giá: Liên hệ · Zalo ${PHONE}`, ZALO) + lead('Để lại SĐT nhận demo', 'maps', 'ghost'),
+    })}
+    ${MAPS_GROUPS.map(([title, color, items]) => `
+    <div class="tcp-group">
+      <h2 class="tcp-h2">${title}</h2>
+      <div class="tcp-grid-3">
+        ${items.map(([t, d]) => `<article class="tcp-card tcp-card-sm tcp-bg-${color}"><h3 class="tcp-card-title">${t}</h3><p>${d}</p></article>`).join('')}
+      </div>
+    </div>`).join('')}
+    <div class="tcp-split">
+      <div>
+        <h2 class="tcp-h2">Phù hợp với ai?</h2>
+        ${list([
+          'Đội ngũ Sales B2B, nhà phân phối tìm đại lý và cửa hàng bán lẻ theo từng tỉnh',
+          'Đơn vị làm Website, SEO, Marketing muốn lọc nhanh các cửa hàng có SĐT nhưng chưa có Website',
+          'Chủ doanh nghiệp, Marketer muốn trích xuất danh sách Website / Tên miền đối thủ cùng ngành',
+          'Người làm dịch vụ phần mềm POS, hóa đơn, in ấn, vận chuyển cần tệp khách địa phương chuẩn xác',
+        ])}
+      </div>
+      <div class="tcp-card tcp-bg-dark">
+        <span class="tcp-price">Giá: Liên hệ</span>
+        <h3 class="tcp-card-title">Nhắn Zalo nhận demo &amp; báo giá ngay</h3>
+        <p>Bàn giao trọn bộ Extension cài trên trình duyệt Chrome / Edge kèm hướng dẫn chi tiết. Nhắn trực tiếp qua Zalo ${PHONE} để xem demo thực tế.</p>
+        <div class="tcp-card-cta">${btn(`Liên hệ Zalo ${PHONE}`, ZALO)}</div>
+      </div>
+    </div>
+    <div class="tcp-group">
+      <h2 class="tcp-h2">Nhận công cụ trong 3 bước</h2>
+      ${steps([
+        ['yellow', 'Nhắn Zalo', `Bấm nút liên hệ Zalo ${PHONE} và cho chúng mình biết nhu cầu quét khách của bạn.`],
+        ['pink', 'Xem demo & báo giá', 'Xem trực tiếp tốc độ quét SĐT, liệt kê Website thực tế và nhận báo giá rõ ràng.'],
+        ['blue', 'Cài đặt trong 2 phút', 'Nhận bộ cài Extension trên Chrome / Edge kèm hướng dẫn sử dụng chi tiết tới khi thành thạo.'],
+      ])}
+    </div>
+    <div class="tcp-group">
+      <h2 class="tcp-h2">Câu hỏi thường gặp</h2>
+      ${faq([
+        { q: 'Dùng Extension có phải mua thêm Google Places API Key không?', a: 'Không cần. Chế độ mặc định của Maps Lead Finder quét trực tiếp trên bản đồ kết hợp OpenStreetMap nên bạn không tốn thêm chi phí API hằng tháng.' },
+        { q: 'Công cụ có liệt kê riêng danh sách Website của các cửa hàng được không?', a: 'Có sẵn. Ngoài cột Website trên bảng và trong file Excel, tool có cửa sổ "Danh sách Website" riêng giúp lọc riêng Website tên miền riêng (.vn, .com) hoặc Fanpage/MXH, khử trùng tên miền và sao chép 1 chạm.' },
+        { q: 'Cài đặt trên máy nào được?', a: 'Chạy mượt trên mọi máy tính Windows, macOS có trình duyệt Google Chrome, Microsoft Edge hoặc Cốc Cốc.' },
+      ])}
+    </div>
+    <p class="tcp-note">Lưu ý: dữ liệu quét từ nguồn công khai trên bản đồ; người dùng tự chịu trách nhiệm sử dụng dữ liệu đúng quy định pháp luật về liên hệ thương mại và bảo vệ dữ liệu.</p>
   </section>`;
 
 // ================= BẢNG GIÁ (đường dẫn /bao-gia) =================
@@ -580,6 +665,13 @@ const pages = [
     description: 'Quản lý nhiều tài khoản Zalo trên một màn hình, trả lời tin nhắn tự động, tự động đăng bài theo giờ, hỗ trợ tìm khách và quét thành viên nhóm ẩn.',
     show: [],
     content: zaloContent,
+  },
+  {
+    slug: 'quet-google-maps',
+    title: 'Maps Lead Finder – Extension quét khách, SĐT & Website Google Maps | Tiệm Code',
+    description: 'Extension Chrome quét hàng nghìn cửa hàng, số điện thoại và liệt kê Website trên Google Maps miễn phí 100% không cần API Key, lọc chuẩn đa giác 63 tỉnh/thành. Giá: Liên hệ Zalo 0565567789.',
+    show: [],
+    content: mapsFinderContent,
   },
   {
     slug: 'bao-gia',

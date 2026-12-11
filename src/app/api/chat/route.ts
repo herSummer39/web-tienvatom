@@ -25,6 +25,9 @@ Trả lời ngắn gọn, thân thiện, bằng tiếng Việt. Khi khách quan 
 
 function fallbackReply(message: string): string {
   const q = message.toLowerCase();
+  if (q.includes("map") || q.includes("quét") || q.includes("extension")) {
+    return `Extension Maps Lead Finder của tụi mình giúp quét hàng nghìn cửa hàng, SĐT và liệt kê đầy đủ Website (tách rõ web tên miền riêng, Fanpage/MXH và tiệm chưa có web) trên Google Maps theo đúng đa giác 63 tỉnh/thành, không tốn phí API Key. Giá: Liên hệ trực tiếp Zalo ${SITE.zalo} (https://zalo.me/0565567789) hoặc xem chi tiết tại /quet-google-maps nhé!`;
+  }
   if (q.includes("zalo") && (q.includes("phần mềm") || q.includes("tool") || q.includes("marketing"))) {
     return `Phần mềm Zalo Marketing của tụi mình giúp bạn quản lý nhiều tài khoản Zalo trên một màn hình, trả lời tin nhắn tự động, tự động đăng bài theo giờ, hỗ trợ tìm khách và quét thành viên nhóm ẩn. Bạn nhắn Zalo ${SITE.zalo} để nhận video demo và báo giá nhé!`;
   }
